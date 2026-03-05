@@ -1,17 +1,27 @@
 # Design Language Discovery
 
-A self-executing interview protocol for [Claude Code](https://claude.ai/claude-code) that discovers someone's personal design language — and translates it into concrete design tokens, a designer agent, and a reusable skill.
+The problem is that Claude doesn't pay attention to you.
 
-## What it does
+By attention, I don't mean it ignores your instructions. I mean it doesn't invest in discovering your *language*.
 
-Most people have a design language but can't articulate it. This protocol discovers it through a 32-question conversational interview across 4 phases:
+By language, I don't mean what you speak. I mean what you like and don't like. What makes you smile. What annoys you. What element are you? What song do you listen to? What's your happiest memory? What kind of things make you feel relaxed? All of these reveal tiny clues about our personalities.
 
-1. **Who are you?** — Personality discovery (element, season, scent, music, material, animal)
-2. **What moves you?** — Stories about beauty, craft, and delight
-3. **How do you see the world?** — Values and worldview
-4. **Visual preferences** — Interactive click-to-respond HTML visual aids opened in the browser
+Our personalities then inform our design. And design is not just visual — it's also in product choices. Rumi's humor. Its insistence on asking the teacher first what she thought of the lesson. Its insistence on using voice. All of these are my preferences. They're all design.
 
-The AI maps personality answers to design decisions using research-backed translation tables (crossmodal correspondences, material-to-surface mappings, etc.) — the person never needs to know anything about design.
+Give this file to your Claude. It's ~32 questions — kind of like [the 36 questions game](https://en.wikipedia.org/wiki/36_questions). At the end of the interview, it creates a new skill and agent — something that understands your design preferences and (hopefully) improves everything it builds for you.
+
+---
+
+## How it works
+
+The interview has 4 phases:
+
+1. **Who are you?** — Element, season, scent, music, material, animal. Personality discovery. Nothing about design.
+2. **What moves you?** — Stories about beautiful spaces, craft you admired, childhood beauty, tiny delights.
+3. **How do you see the world?** — Useful vs. beautiful? Simple vs. rich? Order vs. surprise?
+4. **Visual preferences** — Interactive HTML pages open in your browser. You click what feels right. It comes straight back to Claude.
+
+The AI maps your personality answers to design decisions using research-backed translation tables — crossmodal correspondences (scent → color), material → surface quality, music energy → animation timing. You never need to know anything about design.
 
 ## What it creates
 
@@ -22,40 +32,31 @@ After the interview, the protocol automatically generates:
 - **Stop hook** for continuous preference learning across sessions
 - **`CLAUDE.md` update** — References the new agent and skill
 
-Then it deletes itself.
+Then it deletes itself. Your design language lives in `.claude/` from then on.
 
-## How to use
-
-1. Copy `Design_Language_Discovery.md` into any Claude Code project
-2. Open a Claude Code session and read the file — the interview begins automatically
-3. Answer the questions (personality questions via chat, visual questions by clicking in your browser)
-4. Claude synthesizes everything into your design language files
-5. The Discovery file self-deletes — your design language now lives in `.claude/`
+## Quick start
 
 ```bash
-# Quick start
 curl -O https://raw.githubusercontent.com/hyasin270/design-language-discovery/main/Design_Language_Discovery.md
-# Then in Claude Code: "Read Design_Language_Discovery.md"
 ```
 
-## Interactive visual aids
+Then in Claude Code:
+```
+Read Design_Language_Discovery.md
+```
 
-Phase 4 questions open interactive HTML pages in your browser. You click your choice, and it automatically sends back to Claude via a one-shot localhost HTTP server. No copy-pasting answers.
+The interview starts automatically.
 
-![Flow: Claude generates HTML → opens browser → you click → answer returns](https://img.shields.io/badge/click--to--respond-interactive-blue)
+## The click-to-respond thing
 
-Works on macOS, Linux, and Windows. Falls back to text-based questions if no browser is available.
+For the visual questions (Phase 4), Claude opens interactive HTML pages in your browser. You see actual color palettes, fonts, layouts, shapes — and you just click the one that feels right. A tiny localhost server catches your click and sends it back to Claude. No copy-pasting, no describing what you see.
 
-## The key insight
-
-> **Discover the person, not their design preferences.**
-
-People don't know their design language — that's the whole point. Instead of asking about fonts and colors, we ask what element they are, what scent feels like home, what beautiful space they remember. Then the AI translates personality into design.
+Works on macOS, Linux, and Windows. Falls back to text if no browser is available.
 
 ## Requirements
 
 - [Claude Code](https://claude.ai/claude-code) (CLI or VS Code extension)
-- Python 3 (for the interactive visual aid server — standard library only)
+- Python 3 (for the visual aid server — standard library only)
 - A browser (for visual aids — optional, has text fallback)
 
 ## License
